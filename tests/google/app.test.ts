@@ -8,7 +8,6 @@ const NON_EXISTENT_APP_ID = 'com.not.a.real.app.for.sure';
 describe('app (integration)', () => {
     it('should fetch and return details for a valid app ID', async () => {
         const result = await app({ appId: LIVE_APP_ID });
-        console.log(result)
         expect(result.appId).toBe(LIVE_APP_ID);
         expect(result.title).toBe('Gmail');
         expect(typeof result.summary).toBe('string');

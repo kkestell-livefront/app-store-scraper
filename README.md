@@ -5,15 +5,34 @@ Scrape data from app stores.
 ## Quick Start
 
 ```typescript
-import { apple, google } from "app-store-scraper";
+import { google, apple } from "@/index";
+import { sort as google_sort } from "@/google/constants"
+import { sort as apple_sort } from "@/apple/constants"
 
-const appleOptions = { appId: "com.facebook.Facebook" }
+// Apple
 
-console.log(await apple.app(appleOptions))
-console.log(await apple.reviews(appleOptions))
-console.log(await apple.ratings(appleOptions))
+const FACEBOOK_APP_ID = "com.facebook.Facebook"
 
-const googleOptions = { appId: "com.google.android.gm" }
+console.log(await apple.app({ appId: FACEBOOK_APP_ID }))
 
-console.log(await google.app(googleOptions))
+console.log(await apple.reviews({ 
+    appId: FACEBOOK_APP_ID,
+    country: "us",
+    sort: apple_sort.RECENT
+}))
+
+// Google
+
+const GMAIL_APP_ID = "com.google.android.gm"
+
+console.log(await google.app({ appId: GMAIL_APP_ID}))
+
+console.log(await google.reviews({
+    appId: GMAIL_APP_ID,
+    sort: google_sort.NEWEST,
+    lang: "en",
+    country: "us",
+    num: 5,
+    paginate: false
+}))
 ```
